@@ -891,21 +891,184 @@ footer{
 </section>
 
 <!-- ══ CTA FINAL ══ -->
-<section class="cta-final section" id="contacto">
-  <div class="cta-inner reveal">
+<style>
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+  max-width:960px;margin:0 auto;
+}
+.contact-form-box{
+  background:var(--white);
+  border:1.5px solid var(--line);
+  border-radius:var(--r-xl);
+  padding:2.5rem;
+  box-shadow:0 8px 40px rgba(10,10,15,0.06);
+}
+.form-title{
+  font-family:var(--ff-head);font-size:1.3rem;font-weight:800;
+  color:var(--ink);letter-spacing:-0.02em;margin-bottom:0.4rem;
+}
+.form-sub{font-size:0.85rem;color:var(--muted);margin-bottom:1.75rem;line-height:1.6}
+.form-group{margin-bottom:1rem}
+.form-label{
+  display:block;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.05em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.4rem;
+}
+.form-input{
+  width:100%;padding:0.75rem 1rem;
+  border:1.5px solid var(--line);border-radius:var(--r);
+  font-family:var(--ff-body);font-size:0.95rem;
+  color:var(--ink);background:var(--cream);
+  outline:none;transition:border-color 0.2s,background 0.2s;
+}
+.form-input:focus{border-color:var(--accent);background:var(--white)}
+.form-input::placeholder{color:var(--muted2)}
+textarea.form-input{resize:vertical;min-height:90px;line-height:1.6}
+.form-submit{
+  width:100%;padding:0.9rem;
+  background:var(--accent);color:var(--white);
+  border:none;border-radius:var(--r);
+  font-family:var(--ff-body);font-size:0.95rem;font-weight:700;
+  cursor:pointer;transition:background 0.2s,transform 0.15s;
+  box-shadow:0 4px 20px rgba(255,77,28,0.3);
+  letter-spacing:0.01em;
+}
+.form-submit:hover{background:#e63d0a;transform:translateY(-2px)}
+.form-submit:active{transform:translateY(0)}
+.form-note{font-size:0.72rem;color:var(--muted2);text-align:center;margin-top:0.75rem}
+
+/* success state */
+.form-success{
+  display:none;text-align:center;padding:2rem 1rem;
+}
+.form-success .s-icon{font-size:2.5rem;margin-bottom:0.75rem}
+.form-success h4{font-family:var(--ff-head);font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:0.4rem}
+.form-success p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+/* right side */
+.contact-info{padding-top:0.5rem}
+.contact-info .sh{margin-bottom:1rem}
+.contact-info .sp{margin-bottom:2rem}
+.contact-channel{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.25rem;border:1px solid var(--line);
+  border-radius:var(--r-lg);margin-bottom:0.75rem;
+  text-decoration:none;color:var(--ink);
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s;
+  background:var(--white);
+}
+.contact-channel:hover{
+  border-color:var(--accent);
+  box-shadow:0 4px 20px rgba(255,77,28,0.1);
+  transform:translateX(4px);
+}
+.ch-ico{
+  width:44px;height:44px;border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.ch-ico.wa{background:#E7FAF1}
+.ch-ico.em{background:var(--accent-bg)}
+.ch-label{font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem}
+.ch-val{font-size:0.95rem;font-weight:700;color:var(--ink)}
+.ch-arr{margin-left:auto;font-size:1rem;color:var(--muted2)}
+.contact-promise{
+  margin-top:1.5rem;
+  background:var(--accent-bg);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:1rem 1.25rem;
+  font-size:0.83rem;color:var(--ink);line-height:1.6;
+}
+.contact-promise strong{color:var(--accent)}
+@media(max-width:768px){
+  .contact-wrap{grid-template-columns:1fr;gap:2.5rem}
+}
+</style>
+
+<section class="cta-final section" id="contacto" style="background:var(--cream)">
+  <div style="text-align:center;margin-bottom:4rem" class="reveal">
     <span class="stag">¿Listo para estar en internet como se debe?</span>
-    <h2 class="sh">Empieza hoy.<br>Tu competencia ya lo hace.</h2>
-    <p class="sp">Cada día sin una web optimizada, alguien más se queda con el cliente que pudo ser tuyo. Déjanos tu correo y te contactamos en menos de 24 horas.</p>
-    <div class="cta-form">
-      <input type="email" class="cta-inp" placeholder="tu@correo.com">
-      <a href="#" class="btn-main">Comenzar →</a>
+    <h2 class="sh" style="text-align:center">Empieza hoy.<br>Tu competencia ya lo hace.</h2>
+    <p class="sp" style="text-align:center;margin:1rem auto 0">Escríbenos o déjanos tus datos y te contactamos en menos de 24 horas con tu demo personalizado gratis.</p>
+  </div>
+
+  <div class="contact-wrap">
+
+    <!-- FORM -->
+    <div class="contact-form-box reveal">
+      <div id="form-fields">
+        <p class="form-title">Solicita tu demo gratis</p>
+        <p class="form-sub">Llena el formulario y te enviamos cómo se vería tu marca en internet.</p>
+        <form id="contact-form" action="https://formspree.io/f/xkoaoaqe" method="POST">
+          <input type="hidden" name="_subject" value="🚀 Nuevo lead — Demo web desde la landing">
+          <input type="hidden" name="_replyto" value="alebristudio@gmail.com">
+          <div class="form-group">
+            <label class="form-label" for="nombre">Tu nombre</label>
+            <input class="form-input" type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="negocio">Tu negocio / rubro</label>
+            <input class="form-input" type="text" id="negocio" name="negocio" placeholder="Ej: Pastelería, Consultorio, Tienda..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Correo electrónico</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="tu@correo.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefono">WhatsApp (opcional)</label>
+            <input class="form-input" type="tel" id="telefono" name="telefono" placeholder="222 000 0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mensaje">¿Algo que quieras contarnos?</label>
+            <textarea class="form-input" id="mensaje" name="mensaje" placeholder="Cuéntanos un poco de tu negocio..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Quiero mi demo gratis →</button>
+          <p class="form-note">Sin spam · Sin tarjeta · Te respondemos en menos de 24h</p>
+        </form>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="s-icon">🎉</div>
+        <h4>¡Mensaje recibido!</h4>
+        <p>Gracias por escribirnos. Te contactamos en menos de 24 horas con tu demo personalizado.</p>
+      </div>
     </div>
-    <p class="cta-note">Sin spam · Sin tarjeta · Primera consulta gratis</p>
-    <div class="cta-social">
-      <div class="cs-item"><div class="cs-n">+150</div><div class="cs-l">Webs entregadas</div></div>
-      <div class="cs-item"><div class="cs-n">4.9★</div><div class="cs-l">Calificación promedio</div></div>
-      <div class="cs-item"><div class="cs-n">72h</div><div class="cs-l">Tiempo de entrega</div></div>
+
+    <!-- INFO -->
+    <div class="contact-info reveal d1">
+      <h2 class="sh">Contáctanos<br>directo también.</h2>
+      <p class="sp">Si prefieres hablar de una vez, aquí estamos. Sin formularios, sin esperas.</p>
+
+      <a class="contact-channel" href="https://wa.me/522217522601?text=Hola%2C%20vi%20el%20demo%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">
+        <div class="ch-ico wa">💬</div>
+        <div>
+          <div class="ch-label">WhatsApp</div>
+          <div class="ch-val">221 752 2601</div>
+        </div>
+        <div class="ch-arr">→</div>
+      </a>
+
+      <a class="contact-channel" href="mailto:alebristudio@gmail.com?subject=Quiero%20mi%20demo%20de%20p%C3%A1gina%20web&body=Hola%2C%20vi%20el%20demo%20y%20me%20interesa%20una%20web%20para%20mi%20negocio.">
+        <div class="ch-ico em">📧</div>
+        <div>
+          <div class="ch-label">Correo</div>
+          <div class="ch-val">alebristudio@gmail.com</div>
+        </div>
+        <div class="ch-arr">→</div>
+      </a>
+
+      <div class="contact-promise">
+        ⏱ Te respondemos en <strong>menos de 24 horas</strong> con un demo de tu marca completamente gratis — sin compromiso y sin costo.
+      </div>
+
+      <div class="cta-social" style="margin-top:2rem;justify-content:flex-start">
+        <div class="cs-item"><div class="cs-n" style="font-size:1.4rem">+150</div><div class="cs-l">Webs entregadas</div></div>
+        <div class="cs-item"><div class="cs-n" style="font-size:1.4rem">4.9★</div><div class="cs-l">Calificación</div></div>
+        <div class="cs-item"><div class="cs-n" style="font-size:1.4rem">72h</div><div class="cs-l">Entrega</div></div>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -932,6 +1095,33 @@ function toggleNav(){
   const nl=document.querySelector('.nav-links');
   const open=nl.style.display==='flex';
   nl.style.cssText=open?'':'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:1.25rem 5vw 1.5rem;border-bottom:1px solid #E8E8F0;gap:0.25rem;z-index:99;';
+}
+
+const form = document.getElementById('contact-form');
+if(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method:'POST',
+        body: new FormData(form),
+        headers:{'Accept':'application/json'}
+      });
+      if(res.ok){
+        document.getElementById('form-fields').style.display='none';
+        document.getElementById('form-success').style.display='block';
+      } else {
+        btn.textContent = 'Error — intenta de nuevo';
+        btn.disabled = false;
+      }
+    } catch(err){
+      btn.textContent = 'Error — intenta de nuevo';
+      btn.disabled = false;
+    }
+  });
 }
 </script>
 </body>
