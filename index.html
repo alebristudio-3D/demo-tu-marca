@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Marca Aquí — Demo Profesional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0A0A0F;
+  --ink2:#1C1C2E;
+  --muted:#6E6E8A;
+  --muted2:#9898B0;
+  --line:#E8E8F0;
+  --line2:#F2F2F8;
+  --white:#FFFFFF;
+  --cream:#FAFAFA;
+  --accent:#FF4D1C;
+  --accent2:#FF8C69;
+  --accent-bg:#FFF2EE;
+  --green:#00B87A;
+  --green-bg:#E6FAF4;
+  --ff-head:'Montserrat',sans-serif;
+  --ff-body:'Montserrat',sans-serif;
+  --r:6px;
+  --r-lg:14px;
+  --r-xl:20px;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--ff-body);background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ── DEMO BANNER ── */
+.demo-bar{
+  background:var(--ink);
+  color:rgba(255,255,255,0.9);
+  text-align:center;
+  padding:0.6rem 1rem;
+  font-size:0.78rem;
+  letter-spacing:0.04em;
+  font-family:var(--ff-body);
+  position:relative;
+  z-index:200;
+}
+.demo-bar strong{color:var(--accent2)}
+.demo-bar span{opacity:0.5;margin:0 0.5rem}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:64px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:var(--ff-head);
+  font-size:1.25rem;font-weight:800;
+  color:var(--ink);text-decoration:none;
+  letter-spacing:-0.03em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+
+.nav-links{display:flex;align-items:center;gap:0.25rem;list-style:none}
+.nav-links a{
+  font-size:0.875rem;font-weight:500;
+  color:var(--muted);text-decoration:none;
+  padding:0.45rem 0.85rem;border-radius:var(--r);
+  transition:background 0.18s,color 0.18s;
+}
+.nav-links a:hover{background:var(--line2);color:var(--ink)}
+.nav-cta{
+  background:var(--ink)!important;
+  color:var(--white)!important;
+  padding:0.5rem 1.1rem!important;
+  border-radius:var(--r)!important;
+  font-weight:600!important;
+  transition:background 0.2s,transform 0.15s!important;
+}
+.nav-cta:hover{background:var(--ink2)!important;transform:translateY(-1px)!important}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:0.3s}
+
+/* ── HERO ── */
+.hero{
+  padding:90px 5vw 80px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+  background:var(--white);
+  position:relative;overflow:hidden;
+  min-height:88vh;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;
+  opacity:0.4;
+  pointer-events:none;
+}
+.hero-bg-blob{
+  position:absolute;right:-200px;top:-150px;
+  width:700px;height:700px;
+  background:radial-gradient(circle at 40% 40%,rgba(255,77,28,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:1}
+.hero-pills{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.75rem;animation:up 0.5s ease both}
+.pill{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.3rem 0.8rem;border-radius:100px;border:1px solid var(--line);
+  color:var(--muted);background:var(--cream);
+}
+.pill.accent{border-color:rgba(255,77,28,0.3);color:var(--accent);background:var(--accent-bg)}
+.pill.accent::before{content:'●';font-size:0.5rem;animation:pulse 1.5s infinite}
+
+.hero-h1{
+  font-family:var(--ff-head);
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.04em;
+  color:var(--ink);
+  margin-bottom:1.5rem;
+  animation:up 0.5s 0.08s ease both;
+}
+.hero-h1 .swap{
+  display:inline-block;
+  color:transparent;
+  -webkit-text-stroke:2px var(--accent);
+  position:relative;
+}
+.hero-h1 .line2{display:block;color:var(--ink)}
+.hero-h1 .line3{
+  display:block;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-p{
+  font-size:1.05rem;font-weight:300;color:var(--muted);
+  max-width:460px;line-height:1.8;
+  margin-bottom:2.5rem;
+  animation:up 0.5s 0.16s ease both;
+}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;animation:up 0.5s 0.22s ease both}
+.btn-main{
+  background:var(--accent);color:var(--white);
+  padding:0.9rem 2rem;border-radius:var(--r);
+  font-family:var(--ff-body);font-weight:600;font-size:0.95rem;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  transition:background 0.2s,transform 0.15s,box-shadow 0.2s;
+  box-shadow:0 4px 20px rgba(255,77,28,0.25);
+}
+.btn-main:hover{background:#e63d0a;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,77,28,0.35)}
+.btn-out{
+  background:transparent;color:var(--ink);
+  padding:0.9rem 1.75rem;border-radius:var(--r);
+  border:1.5px solid var(--line);
+  font-family:var(--ff-body);font-weight:500;font-size:0.95rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;
+  transition:border-color 0.2s,transform 0.15s;
+}
+.btn-out:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-metrics{
+  display:flex;gap:2rem;margin-top:2.5rem;
+  animation:up 0.5s 0.3s ease both;
+}
+.hm-num{font-family:var(--ff-head);font-size:1.6rem;font-weight:800;color:var(--ink);letter-spacing:-0.03em}
+.hm-label{font-size:0.78rem;color:var(--muted);margin-top:0.1rem}
+.hm-sep{width:1px;background:var(--line);align-self:stretch}
+
+/* ── HERO VISUAL ── */
+.hero-right{position:relative;z-index:1;animation:up 0.5s 0.15s ease both}
+.vis-main{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(10,10,15,0.1);
+}
+.vis-topbar{
+  background:var(--ink);
+  padding:0.7rem 1.25rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FFBD2E}.dot.g{background:#28CA41}
+.vis-topbar-url{
+  flex:1;background:rgba(255,255,255,0.08);
+  border-radius:4px;padding:0.25rem 0.75rem;
+  font-size:0.7rem;color:rgba(255,255,255,0.5);
+  margin-left:0.75rem;letter-spacing:0.02em;
+}
+.vis-body{padding:1.5rem}
+.vis-brand-area{
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);
+  border-radius:var(--r-lg);
+  padding:1.75rem;
+  margin-bottom:1rem;
+  color:var(--white);
+  position:relative;overflow:hidden;
+}
+.vis-brand-area::before{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.vis-brand-tag{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:0.5rem;
+}
+.vis-brand-name{
+  font-family:var(--ff-head);font-size:1.5rem;font-weight:800;
+  letter-spacing:-0.03em;color:var(--white);margin-bottom:0.4rem;
+}
+.vis-brand-name span{color:var(--accent2)}
+.vis-brand-sub{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:1rem}
+.vis-score-row{display:flex;gap:0.75rem}
+.vis-score{
+  background:rgba(255,255,255,0.07);
+  border-radius:var(--r);padding:0.6rem 0.9rem;flex:1;
+}
+.vs-n{font-family:var(--ff-head);font-size:1.25rem;font-weight:800;color:var(--white)}
+.vs-l{font-size:0.65rem;color:rgba(255,255,255,0.4);margin-top:0.1rem}
+.vis-cards{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem}
+.vis-card{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:1rem;background:var(--cream);
+}
+.vc-ico{font-size:1.1rem;margin-bottom:0.4rem}
+.vc-val{font-family:var(--ff-head);font-size:1.1rem;font-weight:700;color:var(--ink)}
+.vc-l{font-size:0.72rem;color:var(--muted)}
+.vis-cta{
+  background:var(--accent);color:var(--white);
+  border-radius:var(--r);padding:0.75rem;
+  text-align:center;font-size:0.82rem;font-weight:600;
+  letter-spacing:0.02em;cursor:pointer;
+  transition:background 0.2s;
+}
+.vis-cta:hover{background:#e63d0a}
+
+.float-tag{
+  position:absolute;top:-16px;right:20px;
+  background:var(--green);color:var(--white);
+  border-radius:100px;padding:0.35rem 0.9rem;
+  font-size:0.72rem;font-weight:600;
+  display:flex;align-items:center;gap:0.4rem;
+  box-shadow:0 4px 20px rgba(0,184,122,0.35);
+}
+.float-tag::before{content:'●';font-size:0.45rem;animation:pulse 1.5s infinite}
+
+/* ── SECCIÓN IMPORTANCIA ── */
+.section{padding:100px 5vw}
+.stag{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.75rem;display:block;
+}
+.sh{
+  font-family:var(--ff-head);
+  font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:800;color:var(--ink);
+  line-height:1.1;letter-spacing:-0.03em;
+}
+.sp{font-size:1rem;color:var(--muted);line-height:1.8;font-weight:300;max-width:520px}
+
+.imp-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;margin-top:4rem;
+}
+.imp-left{}
+.imp-big-quote{
+  font-family:var(--ff-head);
+  font-size:clamp(1.5rem,3vw,2.2rem);
+  font-weight:800;color:var(--ink);
+  line-height:1.2;letter-spacing:-0.03em;
+  padding:2rem;
+  border-left:4px solid var(--accent);
+  background:var(--accent-bg);
+  border-radius:0 var(--r-lg) var(--r-lg) 0;
+  margin-bottom:2rem;
+}
+.imp-big-quote em{color:var(--accent);font-style:normal}
+.imp-p{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.imp-tag-row{display:flex;gap:0.5rem;flex-wrap:wrap}
+.imp-tag{
+  font-size:0.75rem;font-weight:500;
+  padding:0.35rem 0.9rem;border-radius:100px;
+  border:1px solid var(--line);color:var(--muted);
+}
+
+.stats-grid{display:flex;flex-direction:column;gap:1rem}
+.stat-card{
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:1.5rem 2rem;
+  display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;
+  transition:border-color 0.2s,transform 0.2s;
+  background:var(--white);
+  cursor:default;
+}
+.stat-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.stat-n{
+  font-family:var(--ff-head);font-size:2.5rem;font-weight:800;
+  color:var(--ink);letter-spacing:-0.04em;line-height:1;
+  min-width:80px;
+}
+.stat-n sup{font-size:1.1rem}
+.stat-title{font-size:0.95rem;font-weight:600;color:var(--ink);margin-bottom:0.3rem}
+.stat-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
+
+/* ── PILARES ── */
+.pillars{background:var(--ink);color:var(--white)}
+.pillars .stag{color:var(--accent2)}
+.pillars .sh{color:var(--white)}
+.pillars .sp{color:rgba(255,255,255,0.5)}
+.pillars-hd{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:var(--r-xl);overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.pc{
+  background:var(--ink2);
+  padding:2rem;
+  transition:background 0.2s;
+}
+.pc:hover{background:#252540}
+.pc-num{
+  font-family:var(--ff-head);font-size:0.75rem;font-weight:700;
+  color:rgba(255,255,255,0.2);letter-spacing:0.1em;
+  margin-bottom:1.5rem;
+}
+.pc-ico{
+  font-size:1.6rem;margin-bottom:1.25rem;
+  display:block;
+}
+.pc-title{font-family:var(--ff-head);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;letter-spacing:-0.01em}
+.pc-desc{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.65}
+.pc-chip{
+  display:inline-block;margin-top:1.25rem;
+  font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--accent2);background:rgba(255,140,105,0.12);
+  padding:0.25rem 0.65rem;border-radius:100px;
+}
+
+/* ── ¿QUÉ PUEDE SER TU WEB? ── */
+.demo-section{background:var(--cream)}
+.demo-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:5rem}
+.demo-tabs{display:flex;gap:0.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.dtab{
+  font-size:0.8rem;font-weight:500;padding:0.45rem 1rem;
+  border-radius:100px;border:1px solid var(--line);
+  color:var(--muted);cursor:pointer;transition:all 0.2s;background:var(--white);
+}
+.dtab.active,.dtab:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.use-cases{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.uc{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:1.5rem;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.uc:hover{border-color:var(--accent);box-shadow:0 4px 24px rgba(255,77,28,0.08)}
+.uc-ico{font-size:1.4rem;margin-bottom:0.75rem}
+.uc-title{font-family:var(--ff-head);font-size:0.95rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;letter-spacing:-0.01em}
+.uc-desc{font-size:0.8rem;color:var(--muted);line-height:1.6}
+
+/* ── PROCESO ── */
+.process{background:var(--white)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative}
+.process-steps::before{
+  content:'';position:absolute;
+  top:28px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);
+  height:1px;background:linear-gradient(90deg,var(--accent),var(--line2));
+  z-index:0;
+}
+.ps{padding:0 1rem;position:relative;z-index:1}
+.ps-circle{
+  width:56px;height:56px;border-radius:50%;
+  border:1.5px solid var(--line);
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-head);font-size:1rem;font-weight:800;
+  color:var(--muted);margin-bottom:1.5rem;
+  transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.ps:hover .ps-circle{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.ps-title{font-family:var(--ff-head);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;letter-spacing:-0.01em}
+.ps-desc{font-size:0.82rem;color:var(--muted);line-height:1.65}
+
+/* ── CHECKLIST ── */
+.cl-section{background:var(--ink)}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.cl-section .stag{color:var(--accent2)}
+.cl-section .sh{color:var(--white)}
+.cl-section .sp{color:rgba(255,255,255,0.45)}
+.cl-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0}
+.cl-row{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.1rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.cl-row:last-child{border-bottom:none}
+.cl-check{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;font-weight:700;margin-top:1px;
+}
+.cl-check.ok{background:rgba(0,184,122,0.15);color:var(--green)}
+.cl-check.miss{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.25)}
+.cl-text{font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.5}
+.cl-text small{display:block;font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:0.15rem}
+
+.cl-cta-box{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r-xl);padding:2.5rem;
+  margin-top:2.5rem;
+}
+.cl-cta-box h3{
+  font-family:var(--ff-head);font-size:1.5rem;font-weight:800;
+  color:var(--white);letter-spacing:-0.02em;margin-bottom:0.75rem;
+}
+.cl-cta-box p{font-size:0.88rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:1.75rem}
+.cl-score{display:flex;gap:0;margin-bottom:1.5rem;border-radius:var(--r);overflow:hidden}
+.cs-bar{height:6px;transition:width 0.5s}
+.cs-bar.ok{background:var(--green);width:35%}
+.cs-bar.warn{background:#FFA940;width:30%}
+.cs-bar.bad{background:var(--accent);width:35%}
+.cs-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:rgba(255,255,255,0.3);margin-bottom:1.5rem}
+
+/* ── CTA FINAL ── */
+.cta-final{
+  background:var(--white);
+  text-align:center;padding:120px 5vw;
+}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-inner .stag{text-align:center}
+.cta-inner .sh{text-align:center;margin-bottom:1rem}
+.cta-inner .sp{text-align:center;margin:0 auto 2.5rem}
+.cta-form{display:flex;gap:0.75rem;max-width:440px;margin:0 auto}
+.cta-inp{
+  flex:1;padding:0.85rem 1.25rem;
+  border:1.5px solid var(--line);border-radius:var(--r);
+  font-family:var(--ff-body);font-size:0.95rem;
+  color:var(--ink);outline:none;
+  transition:border-color 0.2s;
+}
+.cta-inp:focus{border-color:var(--accent)}
+.cta-inp::placeholder{color:var(--muted2)}
+.cta-note{font-size:0.75rem;color:var(--muted2);margin-top:1rem;text-align:center}
+.cta-social{display:flex;justify-content:center;gap:2rem;margin-top:3rem}
+.cs-item{text-align:center}
+.cs-n{font-family:var(--ff-head);font-size:1.5rem;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.cs-l{font-size:0.75rem;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{
+  padding:2rem 5vw;
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.f-logo{font-family:var(--ff-head);font-size:1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-0.02em}
+.f-logo span{color:var(--accent)}
+.f-links{display:flex;gap:1.5rem}
+.f-links a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.18s}
+.f-links a:hover{color:var(--ink)}
+.f-copy{font-size:0.75rem;color:var(--muted2)}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:0.1s}
+.reveal.d2{transition-delay:0.2s}
+.reveal.d3{transition-delay:0.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto;gap:3rem}
+  .imp-layout{grid-template-columns:1fr}
+  .pillars-hd{grid-template-columns:1fr;gap:1.5rem}
+  .pg{grid-template-columns:1fr 1fr}
+  .demo-intro{grid-template-columns:1fr;gap:2.5rem}
+  .use-cases{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-steps::before{display:none}
+  .cl-grid{grid-template-columns:1fr;gap:3rem}
+  .hamburger{display:flex}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .pg{grid-template-columns:1fr}
+  .cta-form{flex-direction:column}
+  footer{flex-direction:column;text-align:center}
+  .hero-metrics{gap:1.5rem}
+  .f-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ── DEMO BANNER ── -->
+<div class="demo-bar">
+  🎨 Este es un <strong>demo personalizable</strong> — cada texto, color y sección se adapta a tu negocio.
+  <span>·</span> ¿Listo para tener tu propia web? <strong>Contáctanos abajo.</strong>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>TU MARCA</a>
+  <ul class="nav-links">
+    <li><a href="#por-que">¿Por qué una web?</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Quiero la mía →</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-blob"></div>
+
+  <div class="hero-left">
+    <div class="hero-pills">
+      <span class="pill accent">● En línea</span>
+      <span class="pill">Cualquier rubro</span>
+      <span class="pill">Listo en días</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="swap">PON</span>
+      <span class="line2">TU MARCA</span>
+      <span class="line3">AQUÍ.</span>
+    </h1>
+    <p class="hero-p">
+      Así se verá tu negocio en internet cuando inviertas en una web profesional. Este demo muestra el potencial real de una presencia digital bien construida — sin importar tu rubro.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-main">Quiero mi web → </a>
+      <a href="#por-que" class="btn-out">Ver cómo funciona</a>
+    </div>
+    <div class="hero-metrics">
+      <div>
+        <div class="hm-num">+200%</div>
+        <div class="hm-label">Más visibilidad</div>
+      </div>
+      <div class="hm-sep"></div>
+      <div>
+        <div class="hm-num">72h</div>
+        <div class="hm-label">Tiempo de entrega</div>
+      </div>
+      <div class="hm-sep"></div>
+      <div>
+        <div class="hm-num">SEO</div>
+        <div class="hm-label">Incluido</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div style="position:relative">
+      <div class="float-tag">● Live demo</div>
+      <div class="vis-main">
+        <div class="vis-topbar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <div class="vis-topbar-url">www.tumarca.com — Demo en vivo</div>
+        </div>
+        <div class="vis-body">
+          <div class="vis-brand-area">
+            <div class="vis-brand-tag">Tu marca · Tu rubro · Tu ciudad</div>
+            <div class="vis-brand-name">Tu<span>Marca</span></div>
+            <div class="vis-brand-sub">Tu propuesta de valor va exactamente aquí</div>
+            <div class="vis-score-row">
+              <div class="vis-score"><div class="vs-n">98</div><div class="vs-l">Puntaje SEO</div></div>
+              <div class="vis-score"><div class="vs-n">↑3×</div><div class="vs-l">Tráfico</div></div>
+              <div class="vis-score"><div class="vs-n">A+</div><div class="vs-l">Velocidad</div></div>
+            </div>
+          </div>
+          <div class="vis-cards">
+            <div class="vis-card">
+              <div class="vc-ico">🛍️</div>
+              <div class="vc-val">Tu servicio</div>
+              <div class="vc-l">Presentado pro</div>
+            </div>
+            <div class="vis-card">
+              <div class="vc-ico">⭐</div>
+              <div class="vc-val">5.0 / 5</div>
+              <div class="vc-l">Reseñas visibles</div>
+            </div>
+            <div class="vis-card">
+              <div class="vc-ico">📍</div>
+              <div class="vc-val">Tu ciudad</div>
+              <div class="vc-l">SEO local activo</div>
+            </div>
+            <div class="vis-card">
+              <div class="vc-ico">📲</div>
+              <div class="vc-val">WhatsApp</div>
+              <div class="vc-l">Botón directo</div>
+            </div>
+          </div>
+          <div class="vis-cta">→ Contáctame ahora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IMPORTANCIA WEB ══ -->
+<section class="section" id="por-que">
+  <div class="reveal">
+    <span class="stag">La realidad del mercado digital</span>
+    <h2 class="sh">Tu web trabaja<br>mientras tú descansas.</h2>
+  </div>
+
+  <div class="imp-layout">
+    <div class="reveal">
+      <div class="imp-big-quote">
+        Sin presencia web optimizada, estás<br><em>invisibe</em> para el 81% de tus clientes.
+      </div>
+      <p class="imp-p">
+        Hoy, antes de comprar cualquier cosa — un servicio de limpieza, una pastelería, un coach de negocios — las personas buscan en Google primero. Si no apareces, no existes. Una web bien construida no es un lujo: es tu mejor vendedor, disponible las 24 horas, los 365 días del año.
+      </p>
+      <p class="imp-p">
+        Lo que separa a los emprendedores que escalan de los que se quedan en el mismo lugar es, en muchos casos, su presencia digital. No el talento, no el precio — la visibilidad.
+      </p>
+      <div class="imp-tag-row">
+        <span class="imp-tag">SEO Local</span>
+        <span class="imp-tag">Google Business</span>
+        <span class="imp-tag">Conversiones</span>
+        <span class="imp-tag">Credibilidad</span>
+        <span class="imp-tag">Automatización</span>
+      </div>
+    </div>
+    <div class="stats-grid reveal d1">
+      <div class="stat-card">
+        <div class="stat-n">81<sup>%</sup></div>
+        <div>
+          <p class="stat-title">Investigan antes de comprar</p>
+          <p class="stat-desc">8 de cada 10 consumidores buscan en Google antes de decidir. Si no tienes web — o tu web no convence — ese cliente va directo a tu competencia.</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">53<sup>%</sup></div>
+        <div>
+          <p class="stat-title">Se van si tarda más de 3 segundos</p>
+          <p class="stat-desc">La velocidad de carga no es un detalle técnico: es una decisión de negocio. Cada segundo de retraso reduce las conversiones hasta un 7%.</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">75<sup>%</sup></div>
+        <div>
+          <p class="stat-title">Juzgan por el diseño primero</p>
+          <p class="stat-desc">Tres de cada cuatro personas deciden si confiar en un negocio basándose únicamente en cómo se ve su sitio web. El diseño es tu primera impresión.</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">14<sup>×</sup></div>
+        <div>
+          <p class="stat-title">Mayor ROI que la publicidad pagada</p>
+          <p class="stat-desc">El tráfico orgánico bien trabajado genera un retorno 14 veces superior a los anuncios a largo plazo. Es un activo que crece con el tiempo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PILARES ══ -->
+<section class="section pillars" id="pilares">
+  <div class="pillars-hd">
+    <div class="reveal">
+      <span class="stag">6 pilares de una web que vende</span>
+      <h2 class="sh">No toda web es igual.<br>Aquí está la diferencia.</h2>
+    </div>
+    <p class="sp reveal d1">Una web efectiva combina velocidad, diseño, estrategia y técnica. Estos son los elementos no negociables que incluimos en cada proyecto.</p>
+  </div>
+  <div class="pg reveal">
+    <div class="pc">
+      <div class="pc-num">01 —</div>
+      <span class="pc-ico">⚡</span>
+      <p class="pc-title">Velocidad A+</p>
+      <p class="pc-desc">Core Web Vitals optimizados, imágenes en WebP, carga bajo 2 segundos. Google premia la velocidad con posiciones más altas.</p>
+      <span class="pc-chip">Técnico · SEO</span>
+    </div>
+    <div class="pc">
+      <div class="pc-num">02 —</div>
+      <span class="pc-ico">📱</span>
+      <p class="pc-title">Mobile First</p>
+      <p class="pc-desc">El 68% del tráfico viene de celulares. Diseño que funciona perfecto en cualquier pantalla, sin compromisos.</p>
+      <span class="pc-chip">UX · Conversión</span>
+    </div>
+    <div class="pc">
+      <div class="pc-num">03 —</div>
+      <span class="pc-ico">🔍</span>
+      <p class="pc-title">SEO On‑Page</p>
+      <p class="pc-desc">Estructura H1/H2, meta etiquetas únicas, URLs limpias, palabras clave estratégicas. Que Google te encuentre y te entienda.</p>
+      <span class="pc-chip">Visibilidad · Orgánico</span>
+    </div>
+    <div class="pc">
+      <div class="pc-num">04 —</div>
+      <span class="pc-ico">🔒</span>
+      <p class="pc-title">HTTPS Seguro</p>
+      <p class="pc-desc">SSL activo, cifrado de datos y señales de confianza para que tus visitantes compren sin miedo y Google te posicione mejor.</p>
+      <span class="pc-chip">Confianza · Seguridad</span>
+    </div>
+    <div class="pc">
+      <div class="pc-num">05 —</div>
+      <span class="pc-ico">🎯</span>
+      <p class="pc-title">CTA Estratégico</p>
+      <p class="pc-desc">Cada página guía al usuario hacia una acción concreta. Sin CTA claro, el tráfico nunca se convierte en clientes ni ventas.</p>
+      <span class="pc-chip">Conversión · Diseño</span>
+    </div>
+    <div class="pc">
+      <div class="pc-num">06 —</div>
+      <span class="pc-ico">📊</span>
+      <p class="pc-title">Analytics</p>
+      <p class="pc-desc">Google Analytics 4 y Search Console integrados. Toma decisiones con datos reales, no con suposiciones.</p>
+      <span class="pc-chip">Datos · Estrategia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASOS DE USO ══ -->
+<section class="section demo-section" id="rubros">
+  <div class="demo-intro">
+    <div class="reveal">
+      <span class="stag">Funciona para cualquier rubro</span>
+      <h2 class="sh">No importa qué vendes. Importa que te encuentren.</h2>
+      <p class="sp" style="margin-top:1rem">Este mismo demo se puede adaptar en paleta, tipografía, copy e imágenes para cualquier tipo de negocio. El diseño cambia; la estrategia es la misma.</p>
+    </div>
+    <div class="reveal d1">
+      <div class="use-cases">
+        <div class="uc">
+          <div class="uc-ico">🍽️</div>
+          <p class="uc-title">Restaurantes & Cafés</p>
+          <p class="uc-desc">Menú digital, reservas online, galería, horarios y ubicación con Google Maps integrado.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-ico">💆</div>
+          <p class="uc-title">Salud & Bienestar</p>
+          <p class="uc-desc">Agenda de citas, presentación de servicios, testimonios y blog de contenido especializado.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-ico">🏗️</div>
+          <p class="uc-title">Construcción & Remodelación</p>
+          <p class="uc-desc">Portafolio de proyectos, presupuestos online, galería antes/después y zona de servicio.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-ico">📚</div>
+          <p class="uc-title">Educación & Coaching</p>
+          <p class="uc-desc">Landing de cursos, integración con plataformas de pago, bio profesional y recursos gratuitos.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-ico">🛍️</div>
+          <p class="uc-title">Tienda & E-commerce</p>
+          <p class="uc-desc">Catálogo de productos, carrito de compras, pasarela de pago y seguimiento de pedidos.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-ico">⚖️</div>
+          <p class="uc-title">Servicios Profesionales</p>
+          <p class="uc-desc">Abogados, contadores, arquitectos: credenciales, caso de éxito y formulario de contacto directo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESO ══ -->
+<section class="section process" id="proceso">
+  <div class="reveal" style="text-align:center">
+    <span class="stag">Cómo funciona</span>
+    <h2 class="sh" style="text-align:center">Tu web lista en 4 pasos.</h2>
+    <p class="sp" style="text-align:center;margin:1rem auto 0">Sin complicaciones, sin tecnicismos. Tú enfócate en tu negocio; nosotros construimos tu presencia digital.</p>
+  </div>
+  <div class="process-steps">
+    <div class="ps reveal">
+      <div class="ps-circle">01</div>
+      <p class="ps-title">Brief & estrategia</p>
+      <p class="ps-desc">Hablamos de tu negocio, tus clientes y tus objetivos. Definimos la estructura, el tono y las páginas que necesitas.</p>
+    </div>
+    <div class="ps reveal d1">
+      <div class="ps-circle">02</div>
+      <p class="ps-title">Diseño & propuesta</p>
+      <p class="ps-desc">Te presentamos el diseño visual completo antes de programar. Revisas, ajustas y apruebas antes de que avancemos.</p>
+    </div>
+    <div class="ps reveal d2">
+      <div class="ps-circle">03</div>
+      <p class="ps-title">Desarrollo & SEO</p>
+      <p class="ps-desc">Construimos con código limpio, velocidad A+ y todas las optimizaciones técnicas para que Google te posicione bien.</p>
+    </div>
+    <div class="ps reveal d3">
+      <div class="ps-circle">04</div>
+      <p class="ps-title">Lanzamiento & soporte</p>
+      <p class="ps-desc">Publicamos en tu dominio, te entregamos guía de uso y te acompañamos los primeros 30 días con soporte directo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHECKLIST ══ -->
+<section class="section cl-section">
+  <div class="cl-grid">
+    <div class="reveal">
+      <span class="stag">Auditoría rápida</span>
+      <h2 class="sh">¿Tu web actual pasa estas pruebas?</h2>
+      <p class="sp" style="margin-top:1rem">El 90% de los emprendedores tiene al menos 4 de estos problemas sin saberlo. Cada uno cuesta clientes cada día.</p>
+      <div class="cl-list">
+        <div class="cl-row">
+          <div class="cl-check ok">✓</div>
+          <div class="cl-text">Carga en menos de 3 segundos en celular<small>Pruébalo en PageSpeed Insights — puntuación mínima: 80+</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check ok">✓</div>
+          <div class="cl-text">Propuesta de valor visible sin hacer scroll<small>El 80% de los usuarios nunca baja de la primera pantalla</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check ok">✓</div>
+          <div class="cl-text">HTTPS activo (candado en el navegador)<small>Sin esto, Google te penaliza y los usuarios desconfían</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check miss">○</div>
+          <div class="cl-text">Meta etiquetas únicas en cada página<small>Sin esto, Google no sabe cómo clasificarte por palabras clave</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check miss">○</div>
+          <div class="cl-text">Google Search Console conectado<small>No puedes mejorar lo que no mides — errores ocultos hoy</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check miss">○</div>
+          <div class="cl-text">Botón WhatsApp / CTA visible en móvil<small>El contacto directo aumenta conversiones hasta un 40%</small></div>
+        </div>
+        <div class="cl-row">
+          <div class="cl-check miss">○</div>
+          <div class="cl-text">Contenido actualizado en los últimos 3 meses<small>Google prioriza webs con contenido fresco y relevante</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <div class="cl-cta-box">
+        <h3>¿Tu web tiene estos problemas?</h3>
+        <p>La mayoría de los sitios de emprendedores fallan en 4 o más de estos puntos. Eso se traduce directamente en clientes que se van sin contactarte.</p>
+        <div class="cl-score">
+          <div class="cs-bar ok"></div>
+          <div class="cs-bar warn"></div>
+          <div class="cs-bar bad"></div>
+        </div>
+        <div class="cs-labels">
+          <span>✓ Bien (35%)</span>
+          <span>⚠ Mejorable (30%)</span>
+          <span>✗ Crítico (35%)</span>
+        </div>
+        <a href="#contacto" class="btn-main" style="width:100%;justify-content:center">Audita mi web gratis →</a>
+      </div>
+      <div style="margin-top:1.5rem;padding:1.5rem;border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-lg)">
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:600">Una web bien hecha genera</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.75rem">
+          <div>
+            <div style="font-family:var(--ff-head);font-size:1.8rem;font-weight:800;color:var(--accent2)">+200%</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.35)">Visibilidad orgánica</div>
+          </div>
+          <div>
+            <div style="font-family:var(--ff-head);font-size:1.8rem;font-weight:800;color:var(--green)">14×</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.35)">ROI vs. publicidad</div>
+          </div>
+          <div>
+            <div style="font-family:var(--ff-head);font-size:1.8rem;font-weight:800;color:var(--white)">24/7</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.35)">Trabaja por ti</div>
+          </div>
+          <div>
+            <div style="font-family:var(--ff-head);font-size:1.8rem;font-weight:800;color:var(--accent2)">72h</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.35)">Entrega promedio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="cta-final section" id="contacto">
+  <div class="cta-inner reveal">
+    <span class="stag">¿Listo para estar en internet como se debe?</span>
+    <h2 class="sh">Empieza hoy.<br>Tu competencia ya lo hace.</h2>
+    <p class="sp">Cada día sin una web optimizada, alguien más se queda con el cliente que pudo ser tuyo. Déjanos tu correo y te contactamos en menos de 24 horas.</p>
+    <div class="cta-form">
+      <input type="email" class="cta-inp" placeholder="tu@correo.com">
+      <a href="#" class="btn-main">Comenzar →</a>
+    </div>
+    <p class="cta-note">Sin spam · Sin tarjeta · Primera consulta gratis</p>
+    <div class="cta-social">
+      <div class="cs-item"><div class="cs-n">+150</div><div class="cs-l">Webs entregadas</div></div>
+      <div class="cs-item"><div class="cs-n">4.9★</div><div class="cs-l">Calificación promedio</div></div>
+      <div class="cs-item"><div class="cs-n">72h</div><div class="cs-l">Tiempo de entrega</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="f-logo">TU<span>MARCA</span></a>
+  <div class="f-links">
+    <a href="#por-que">¿Por qué importa?</a>
+    <a href="#pilares">Pilares SEO</a>
+    <a href="#rubros">Rubros</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <p class="f-copy">© 2025 Tu Marca · Demo personalizable</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function toggleNav(){
+  const nl=document.querySelector('.nav-links');
+  const open=nl.style.display==='flex';
+  nl.style.cssText=open?'':'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:#fff;padding:1.25rem 5vw 1.5rem;border-bottom:1px solid #E8E8F0;gap:0.25rem;z-index:99;';
+}
+</script>
+</body>
+</html>
